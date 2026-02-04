@@ -213,142 +213,143 @@
         </div>
       </div>
 
-      <!-- Mobile Menu Slide-in Panel -->
-      <transition
-        enter-active-class="transition ease-out duration-300"
-        enter-from-class="opacity-0 translate-x-full"
-        enter-to-class="opacity-100 translate-x-0"
-        leave-active-class="transition ease-in duration-200"
-        leave-from-class="opacity-100 translate-x-0"
-        leave-to-class="opacity-0 translate-x-full"
-      >
-        <div
-          v-if="mobileMenuOpen"
-          class="fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-white shadow-2xl z-50 md:hidden overflow-y-auto"
-        >
-          <!-- Mobile Menu Header -->
-          <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100">
-            <div class="flex items-center space-x-3">
-              <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-md">
-                <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                </svg>
-              </div>
-              <span class="text-lg font-bold text-gray-900">Menu</span>
-            </div>
-            <button
-              @click="closeMobileMenu"
-              class="p-2 rounded-xl text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
-              aria-label="Close menu"
-            >
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-
-          <!-- Mobile Menu Content -->
-          <div class="px-4 py-4">
-            <!-- Navigation Links -->
-            <div class="space-y-1">
-              <router-link
-                to="/"
-                exact
-                class="mobile-nav-link flex items-center px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-indigo-50 transition-all"
-                active-class="mobile-nav-link-active text-indigo-600 bg-indigo-50 border-l-4 border-indigo-600"
-                @click.native="closeMobileMenu"
-              >
-                <svg class="w-5 h-5 mr-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                </svg>
-                Home
-              </router-link>
-              <router-link
-                to="/packages"
-                class="mobile-nav-link flex items-center px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-indigo-50 transition-all"
-                active-class="mobile-nav-link-active text-indigo-600 bg-indigo-50 border-l-4 border-indigo-600"
-                @click.native="closeMobileMenu"
-              >
-                <svg class="w-5 h-5 mr-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-                </svg>
-                Pricing
-              </router-link>
-            </div>
-
-            <!-- Auth Section -->
-            <template v-if="!authenticated">
-              <div class="mt-6 pt-6 border-t border-gray-100 space-y-3">
-                <router-link
-                  to="/login"
-                  class="flex items-center justify-center px-4 py-3 rounded-xl text-base font-medium text-gray-700 border border-gray-200 hover:border-indigo-300 hover:text-indigo-600 hover:bg-indigo-50 transition-all"
-                  @click.native="closeMobileMenu"
-                >
-                  <svg class="w-5 h-5 mr-2 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
-                  </svg>
-                  Login
-                </router-link>
-                <router-link
-                  to="/register"
-                  class="flex items-center justify-center px-4 py-3 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 transition-all"
-                  @click.native="closeMobileMenu"
-                >
-                  Get Started Free
-                  <svg class="w-4 h-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                  </svg>
-                </router-link>
-              </div>
-            </template>
-
-            <template v-else>
-              <div class="mt-6 pt-6 border-t border-gray-100">
-                <!-- User Info Card -->
-                <div class="flex items-center px-4 py-4 mb-4 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl">
-                  <div class="relative">
-                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-base font-bold shadow-md">
-                      {{ userInitials }}
-                    </div>
-                    <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
-                  </div>
-                  <div class="ml-3 flex-1 min-w-0">
-                    <p class="text-sm font-semibold text-gray-900 truncate">{{ userName }}</p>
-                    <p class="text-xs text-gray-500 truncate">{{ userEmail }}</p>
-                  </div>
-                </div>
-                <!-- User Actions -->
-                <div class="space-y-1">
-                  <router-link
-                    to="/profile"
-                    class="mobile-nav-link flex items-center px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-indigo-50 transition-all"
-                    active-class="mobile-nav-link-active text-indigo-600 bg-indigo-50"
-                    @click.native="closeMobileMenu"
-                  >
-                    <svg class="w-5 h-5 mr-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                    </svg>
-                    My Profile
-                    <svg class="w-4 h-4 ml-auto text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                    </svg>
-                  </router-link>
-                  <button
-                    @click="handleLogout"
-                    class="flex items-center w-full px-4 py-3 rounded-xl text-base font-medium text-red-600 hover:bg-red-50 transition-all"
-                  >
-                    <svg class="w-5 h-5 mr-3 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                    </svg>
-                    Sign Out
-                  </button>
-                </div>
-              </div>
-            </template>
-          </div>
-        </div>
-      </transition>
     </nav>
+
+    <!-- Mobile Menu Slide-in Panel (outside nav to avoid backdrop-filter issues) -->
+    <transition
+      enter-active-class="transition ease-out duration-300"
+      enter-from-class="translate-x-full"
+      enter-to-class="translate-x-0"
+      leave-active-class="transition ease-in duration-200"
+      leave-from-class="translate-x-0"
+      leave-to-class="translate-x-full"
+    >
+      <div
+        v-if="mobileMenuOpen"
+        class="fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-white shadow-2xl z-50 md:hidden overflow-y-auto"
+      >
+        <!-- Mobile Menu Header -->
+        <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+          <div class="flex items-center space-x-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-md">
+              <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+            </div>
+            <span class="text-lg font-bold text-gray-900">Menu</span>
+          </div>
+          <button
+            @click="closeMobileMenu"
+            class="p-2 rounded-xl text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+            aria-label="Close menu"
+          >
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Content -->
+        <div class="px-4 py-4">
+          <!-- Navigation Links -->
+          <div class="space-y-1">
+            <router-link
+              to="/"
+              exact
+              class="mobile-nav-link flex items-center px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-indigo-50 transition-all"
+              active-class="mobile-nav-link-active text-indigo-600 bg-indigo-50 border-l-4 border-indigo-600"
+              @click.native="closeMobileMenu"
+            >
+              <svg class="w-5 h-5 mr-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+              Home
+            </router-link>
+            <router-link
+              to="/packages"
+              class="mobile-nav-link flex items-center px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-indigo-50 transition-all"
+              active-class="mobile-nav-link-active text-indigo-600 bg-indigo-50 border-l-4 border-indigo-600"
+              @click.native="closeMobileMenu"
+            >
+              <svg class="w-5 h-5 mr-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+              </svg>
+              Pricing
+            </router-link>
+          </div>
+
+          <!-- Auth Section -->
+          <template v-if="!authenticated">
+            <div class="mt-6 pt-6 border-t border-gray-100 space-y-3">
+              <router-link
+                to="/login"
+                class="flex items-center justify-center px-4 py-3 rounded-xl text-base font-medium text-gray-700 border border-gray-200 hover:border-indigo-300 hover:text-indigo-600 hover:bg-indigo-50 transition-all"
+                @click.native="closeMobileMenu"
+              >
+                <svg class="w-5 h-5 mr-2 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                </svg>
+                Login
+              </router-link>
+              <router-link
+                to="/register"
+                class="flex items-center justify-center px-4 py-3 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 transition-all"
+                @click.native="closeMobileMenu"
+              >
+                Get Started Free
+                <svg class="w-4 h-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </router-link>
+            </div>
+          </template>
+
+          <template v-else>
+            <div class="mt-6 pt-6 border-t border-gray-100">
+              <!-- User Info Card -->
+              <div class="flex items-center px-4 py-4 mb-4 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl">
+                <div class="relative">
+                  <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-base font-bold shadow-md">
+                    {{ userInitials }}
+                  </div>
+                  <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+                </div>
+                <div class="ml-3 flex-1 min-w-0">
+                  <p class="text-sm font-semibold text-gray-900 truncate">{{ userName }}</p>
+                  <p class="text-xs text-gray-500 truncate">{{ userEmail }}</p>
+                </div>
+              </div>
+              <!-- User Actions -->
+              <div class="space-y-1">
+                <router-link
+                  to="/profile"
+                  class="mobile-nav-link flex items-center px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-indigo-50 transition-all"
+                  active-class="mobile-nav-link-active text-indigo-600 bg-indigo-50"
+                  @click.native="closeMobileMenu"
+                >
+                  <svg class="w-5 h-5 mr-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                  My Profile
+                  <svg class="w-4 h-4 ml-auto text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </router-link>
+                <button
+                  @click="handleLogout"
+                  class="flex items-center w-full px-4 py-3 rounded-xl text-base font-medium text-red-600 hover:bg-red-50 transition-all"
+                >
+                  <svg class="w-5 h-5 mr-3 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                  </svg>
+                  Sign Out
+                </button>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </transition>
 
     <!-- Spacer for fixed nav -->
     <div :class="hasGradientHero ? '' : 'h-16 lg:h-20'"></div>
